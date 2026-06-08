@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: credcode-frontend
+  namespace: credcode
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: credcode-frontend
+  template:
+    metadata:
+      labels:
+        app: credcode-frontend
+    spec:
+      containers:
+        - name: credcode-frontend
+          image: loppzh/credcode-frontend:latest
+          ports:
+            - containerPort: 80

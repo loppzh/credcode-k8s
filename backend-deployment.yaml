@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: credcode-backend
+  namespace: credcode
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: credcode-backend
+  template:
+    metadata:
+      labels:
+        app: credcode-backend
+    spec:
+      containers:
+        - name: credcode-backend
+          image: loppzh/credcode-backend:latest
+          command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+          ports:
+            - containerPort: 8000
